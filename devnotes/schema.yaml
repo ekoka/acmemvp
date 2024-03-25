@@ -1,0 +1,47 @@
+# Simplified entity schema for ATMA
+
+Auth:
+  userId: identifier
+  auth: {email, password}
+    
+Admin: # "/admins/userId" document in Firebase
+  userId: identifier
+  profile: {name, phone, ...}
+
+User: # "/users/userId" document in Firebase
+  userId: identifier
+  profile:  {name, phone, ...}
+  athletes: { athleteId: teamId } # Athlete entities user is associated with as athlete
+  parents: { athleteId: teamId } # Athlete entities user is associated with as parent
+  coaches: { coachId: teamId } # Coach entities user is associated with
+
+Team: # "/teams/teamId" document in Firebase
+  teamId: identifier
+  profile: {description, ...}
+  athletes: { athleteId: Athlete } # summary version
+  coaches: { coachId: Coach }
+  events: { team's calendar of activities}
+
+Athlete: # "/athletes/teamId/athleteId" document in Firebase
+  athleteId: identifier
+  teamId: team identifier
+  ownerId: associated userId
+  parentIds: { associated userIds }
+  profile: { name, position, number, ...}
+  health:  
+    summary: summary health information about athlete
+    injuries: [ {Injury entities} ]
+  evaluations: [ {Evaluation entities} ]
+  schedule: { athlete's calendar of participation to team activities }
+  keys: {
+    key: 'parent',
+    key: 'owner', # team member user
+  } # tokens handed to User to associate them with this entity
+
+Coach: # "/coaches/teamId/coachId" document in Firebase
+  coachId: identifier
+  teamId: team identifier
+  ownerId: associated userId
+  profile: {name, phone, ...}
+  evaluations: [ {team evaluations by this coach} ]
+  key: key given to User to associate with this entity
