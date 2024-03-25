@@ -1,0 +1,23 @@
+Admin:
+  profile:
+    read,write: "admin"
+  
+  
+User:
+  profile:
+    read,write: "owner, admin"
+  
+
+Team:
+  profile, events:
+    read: "admin, coach, athlete, parent"
+    write: "admin, coach"
+
+      
+Athlete:
+  read,write: "admin, owner, owner's parent, coach"
+    
+    
+Coach:
+  read: "admin, owner, parent, athlete"
+  write: "admin, owner"
