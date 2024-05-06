@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:atmamvp/components/auth_state.dart';
-import 'package:atmamvp/utils/constants.dart';
+import 'package:acmemvp/components/auth_state.dart';
+import 'package:acmemvp/utils/constants.dart';
 
 class SplashScreen extends StatefulWidget {
     
@@ -17,14 +17,14 @@ class SplashScreenState extends AuthState<SplashScreen> {
   @override
   void initState() {
     // recoverSupabaseSession() will initiate onAuthenticate(), which in turn will 
-    // call onAtmaAuthenticated() below.
+    // call onAcmeAuthenticated() below.
     recoverSupabaseSession(); 
     super.initState();
   }
   
   @override
-  void onAtmaAuthenticated() {
-      super.onAtmaAuthenticated();
+  void onAcmeAuthenticated() {
+      super.onAcmeAuthenticated();
         if (mounted) {
             goToAccount(context);
         }

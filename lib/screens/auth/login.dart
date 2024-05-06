@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 //import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'package:atmamvp/utils/forms.dart' as frm;
-import 'package:atmamvp/utils/constants.dart';
-import 'package:atmamvp/components/auth_state.dart';
+import 'package:acmemvp/utils/forms.dart' as frm;
+import 'package:acmemvp/utils/constants.dart';
+import 'package:acmemvp/components/auth_state.dart';
 
 //import './registration.dart' show RegistrationScreen;
 //import './registration.dart' show RegistrationScreen;

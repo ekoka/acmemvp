@@ -1,4 +1,4 @@
-# Simplified entity schema for ATMA
+# Simplified entity schema for ACMEMVP
 
 Auth:
   userId: identifier

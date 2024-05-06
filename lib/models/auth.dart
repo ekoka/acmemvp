@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:atmamvp/utils/constants.dart';
+import 'package:acmemvp/utils/constants.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:supabase/supabase.dart';
